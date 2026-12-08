@@ -1,0 +1,52 @@
+# Build output
+# Release jars are build artifacts: they are attached to GitHub Releases by the
+# release workflow, not committed. Only release/RELEASE_NOTES.md is tracked.
+target/
+*.class
+release/*.jar
+release/*.sha256
+
+# Local runtime data — never commit these
+plugins/
+*.db
+*.db-wal
+*.db-shm
+logs/
+world/
+world_nether/
+world_the_end/
+cache/
+paper.jar
+server.jar
+eula.txt
+banned-*.json
+ops.json
+whitelist.json
+usercache.json
+version_history.json
+
+# Secrets — a *deployed* configuration holds provider secrets and the Discord
+# webhook URL, so only the bundled templates inside src/main/resources are
+# tracked. Root-level copies and anything under plugins/ are ignored.
+/connectors.yml
+/discord.yml
+/plugins/
+**/secrets.yml
+.env
+
+# IDE
+.idea/
+*.iml
+.vscode/
+.settings/
+.classpath
+.project
+nbproject/private/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Temp
+*.log
+*.tmp

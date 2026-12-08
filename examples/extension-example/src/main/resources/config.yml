@@ -1,0 +1,2 @@
+# Shared secret for the example store webhook. Never commit a real value.
+webhook-secret: ""

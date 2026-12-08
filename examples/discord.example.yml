@@ -1,0 +1,19 @@
+# Example Discord configuration.
+enabled: true
+webhook-url: "https://discord.com/api/webhooks/REPLACE/REPLACE"
+username: "SDonations"
+store-url: "https://store.example.com"
+store-label: "Buy a rank"
+embed-color: "#2ecc71"
+timeout-ms: 8000
+max-attempts: 4
+queue-capacity: 500
+include-player-head: true
+
+title: "💚 New purchase!"
+description: |
+  **{player}** just purchased **{product}**!
+  Amount: **{amount} {currency}**
+  Store: `{provider_name}`
+footer: "{server} · {date} {time}"
+mention-everyone: false

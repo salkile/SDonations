@@ -1,0 +1,102 @@
+# ============================================================================
+#  SDonations — Minecraft purchase announcements
+#
+#  MiniMessage: https://docs.advntr.dev/minimessage/format.html
+#
+#  Placeholders:
+#    {player} {uuid} {product} {product_id} {product_ids} {quantity}
+#    {amount} {currency} {provider} {provider_name} {transaction_id}
+#    {server} {date} {time} {status} {kind}
+#
+#  {head} -> the player's real 8x8 face (no resource pack needed)
+#
+#  HOW THE LAYOUT WORKS
+#  --------------------
+#  "chat" is a block of lines. The line containing {head} becomes a two-column
+#  row: the face is drawn on the left and the rest of that line (plus every
+#  line below it) flows to its right, aligned line by line.
+#
+#  Lines written ABOVE the {head} line are printed before the block, so a
+#  header like "✦ NOVA COMPRA ✦" sits above the face instead of next to it.
+#  Remove `{head}` from the template to get a plain text announcement.
+#
+#  Put {head} once. A second occurrence is ignored instead of drawing the face
+#  twice.
+# ============================================================================
+
+enabled: true
+
+chat: |-
+  <gradient:#39ff88:#f5d76e><bold>       ✦ NOVA COMPRA ✦</bold></gradient>
+  {head}  <white><bold>{player}</bold></white> <gray>adquiriu</gray> <gold><bold>{product}</bold></gold>
+          <gray>por</gray> <green><bold>{amount} {currency}</bold></green><dark_gray>!</dark_gray>
+          <click:run_command:'/say GG'><hover:show_text:'<green>GG!</green>'><green>Solte </green><white><bold>GG</bold></white><green> para comemorar!</green></hover></click>
+
+# Where the face sits next to the text: left or right.
+head:
+  position: left
+  # Spaces between the face and the text column.
+  gap: 2
+
+# Breathing room: empty chat lines around the block.
+spacing:
+  blank-line-above: false
+  blank-line-below: false
+
+# Empty disables the element.
+title: ""
+subtitle: ""
+
+title-times:
+  fade-in: 10
+  stay: 60
+  fade-out: 10
+
+action-bar: ""
+
+# Sound and particle played for every viewer of the announcement.
+sound:
+  sound: "entity.player.levelup"
+  volume: 0.7
+  pitch: 1.2
+particle: ""
+
+# Only players with this permission receive the sound/title/action bar.
+# Empty = everyone. Chat visibility can be removed with sdonations.announce.hidden.
+permission-visibility: ""
+
+log-to-console: true
+
+# ---------------------------------------------------------------------------
+# Filters decide whether a purchase is announced in game. They never affect
+# Discord delivery. Matching is case-insensitive and supports * wildcards.
+# ---------------------------------------------------------------------------
+filters:
+  enabled: true
+  include-product-ids: []
+  exclude-product-ids: []
+  include-product-names: []
+  exclude-product-names: []
+  include-providers: []
+  exclude-providers: []
+
+# ---------------------------------------------------------------------------
+# Per-product or per-provider overrides. "match" is tried against the provider
+# key, the product id and the product name. The first match wins.
+# ---------------------------------------------------------------------------
+templates:
+  # vip:
+  #   match: "vip*"
+  #   chat: |-
+  #     <gradient:#f5d76e:#ffb84d><bold>       ★ NOVO VIP ★</bold></gradient>
+  #     {head}  <white><bold>{player}</bold></white> <gold>entrou para o clube VIP</gold>
+  #             <gray>com</gray> <green><bold>{product}</bold></green>
+  #   title: "<gold>Novo VIP</gold>"
+  #   action-bar: "<gold>{player} agora é VIP</gold>"
+  #   # Overrides the global sound for this rule.
+  #   sound: "ui.toast.challenge_complete"
+  # tebex:
+  #   match: "tebex"
+  #   chat: |-
+  #     <aqua><bold>       ✦ NOVA COMPRA ✦</bold></aqua>
+  #     {head}  <white>{player}</white> <gray>comprou</gray> <green>{product}</green>

@@ -1,0 +1,62 @@
+name: wiki
+
+# Publishes wiki/*.md to the GitHub Wiki.
+#
+# The Wiki is a separate git repository (<repo>.wiki.git) which the default
+# GITHUB_TOKEN cannot write to. Set a repository secret WIKI_TOKEN with a
+# classic token that has the `repo` scope (or a fine-grained token with
+# "Contents: read and write" on <repo>.wiki). Without the secret this job
+# skips instead of failing, so the build stays honest about what it published.
+
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - 'wiki/**'
+      - '.github/workflows/wiki.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: source
+
+      - name: Check for the wiki token
+        id: check
+        run: |
+          if [ -n "${{ secrets.WIKI_TOKEN }}" ]; then
+            echo "available=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "available=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::WIKI_TOKEN is not set — the Wiki was not published by this run."
+          fi
+
+      - name: Clone the wiki repository
+        if: steps.check.outputs.available == 'true'
+        run: |
+          git clone "https://x-access-token:${{ secrets.WIKI_TOKEN }}@github.com/${{ github.repository }}.wiki.git" wiki-repo
+
+      - name: Copy pages
+        if: steps.check.outputs.available == 'true'
+        run: |
+          rsync -a --delete --exclude '.git' source/wiki/ wiki-repo/
+
+      - name: Commit and push
+        if: steps.check.outputs.available == 'true'
+        run: |
+          cd wiki-repo
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git diff --quiet && git diff --cached --quiet; then
+            echo "wiki is already up to date"
+            exit 0
+          fi
+          git add -A
+          git commit -m "docs(wiki): sync from wiki/ at ${{ github.sha }}"
+          git push

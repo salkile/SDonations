@@ -1,0 +1,90 @@
+name: release
+
+on:
+  push:
+    tags: [ 'v*' ]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Existing tag to publish (e.g. v1.0.1)'
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    name: Publish release for the tag
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.inputs.tag || github.ref }}
+          fetch-depth: 0
+
+      - name: Set up JDK 25
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+          cache: maven
+
+      - name: Build
+        run: mvn -B clean verify
+
+      - name: Verify the jar version matches the tag
+        run: |
+          TAG="${{ github.event.inputs.tag || github.ref_name }}"
+          VERSION="${TAG#v}"
+          JAR=$(ls target/SDonations-*.jar | grep -v -- '-api.jar' | head -1)
+          echo "tag=$TAG jar=$JAR"
+          if [ ! -f "target/SDonations-${VERSION}.jar" ]; then
+            echo "::error::Tag ${TAG} does not match the built artifact. Bump <version> in pom.xml before tagging."
+            ls -l target/*.jar
+            exit 1
+          fi
+          unzip -p "target/SDonations-${VERSION}.jar" plugin.yml | grep "^version:" | tee /tmp/plugin-version.txt
+          grep -q "${VERSION}" /tmp/plugin-version.txt || { echo "::error::plugin.yml version mismatch"; exit 1; }
+
+      - name: Checksums
+        run: |
+          cd target
+          sha256sum SDonations-*.jar > SDonations-$(echo '${{ github.event.inputs.tag || github.ref_name }}' | sed 's/^v//').sha256
+          cat *.sha256
+
+      - name: Collect release notes
+        run: |
+          VERSION=$(echo '${{ github.event.inputs.tag || github.ref_name }}' | sed 's/^v//')
+          if [ -f "release/RELEASE_NOTES.md" ]; then
+            cp release/RELEASE_NOTES.md NOTES.md
+          else
+            echo "Release ${VERSION}" > NOTES.md
+          fi
+          {
+            echo ""
+            echo "---"
+            echo ""
+            echo "### Compatibility"
+            echo ""
+            echo "- Paper **26.3** (api-version \`26.3\`), Java **25**"
+            echo "- SQLite only (bundled)"
+            echo ""
+            echo "### Verify the download"
+            echo ""
+            echo '```bash'
+            echo "sha256sum -c SDonations-${VERSION}.sha256"
+            echo '```'
+          } >> NOTES.md
+
+      - name: Publish release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ github.event.inputs.tag || github.ref_name }}
+          name: SDonations ${{ github.event.inputs.tag || github.ref_name }}
+          body_path: NOTES.md
+          draft: false
+          prerelease: false
+          fail_on_unmatched_files: true
+          files: |
+            target/SDonations-*.jar
+            target/SDonations-*.sha256

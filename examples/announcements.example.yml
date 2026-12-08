@@ -1,0 +1,24 @@
+# Example announcement set: a flashy VIP announcement plus a quiet default.
+enabled: true
+
+chat: "<dark_gray>[<green>Store</green>]</dark_gray> {head} <white>{player}</white> <gray>bought</gray> <green>{product}</green> <gray>for</gray> <gold>{amount} {currency}</gold>"
+title: ""
+action-bar: ""
+
+sound:
+  sound: "entity.player.levelup"
+  volume: 0.7
+  pitch: 1.2
+particle: "happy_villager"
+log-to-console: true
+
+filters:
+  enabled: true
+  exclude-product-ids: ["internal_test"]
+
+templates:
+  vip:
+    match: "vip*"
+    chat: "<gold>★</gold> {head} <white>{player}</white> <gold>joined the VIP club with {product}!</gold>"
+    title: "<gold>New VIP</gold>"
+    action-bar: "<gold>{player} is now VIP</gold>"

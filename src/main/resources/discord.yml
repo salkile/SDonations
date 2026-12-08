@@ -1,0 +1,49 @@
+# ============================================================================
+#  SDonations — Discord delivery
+#
+#  Discord announcements are independent from Minecraft announcements: every
+#  successfully processed purchase is eligible, even when the in-game
+#  announcement is filtered out.
+#
+#  Create the webhook in Discord: Channel > Edit > Integrations > Webhooks.
+#  Never commit this URL, never paste it in a public issue.
+# ============================================================================
+
+enabled: false
+webhook-url: ""
+
+username: "SDonations"
+# Optional avatar for the webhook message.
+avatar-url: ""
+
+# Store link shown below the embed (a plain link, not a button).
+# Link shown in the embed. Set it to YOUR store; the placeholder below must be
+# replaced before enabling Discord delivery, or leave it empty to hide the link.
+store-url: ""
+store-label: "Visit our store"
+
+# Decimal or #rrggbb.
+embed-color: "#2ecc71"
+
+timeout-ms: 8000
+max-attempts: 4
+queue-capacity: 500
+workers: 1
+
+# Player head thumbnail (uses the Minecraft UUID, no API key needed).
+include-player-head: true
+
+# Placeholders: {player} {product} {product_id} {amount} {currency}
+#               {provider} {provider_name} {transaction_id} {server}
+#               {date} {time} {status} {kind}
+# {head} is not available in Discord (it is a chat-only 8x8 render) and is
+# stripped automatically.
+title: "New purchase! 🎉"
+description: |
+  **{player}** just purchased **{product}**!
+  Amount: **{amount} {currency}**
+  Provider: `{provider_name}`
+footer: "{server} · {date} {time}"
+
+# Adds an @here ping above the embed.
+mention-everyone: false

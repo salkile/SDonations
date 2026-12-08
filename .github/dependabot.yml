@@ -1,0 +1,18 @@
+version: 2
+updates:
+  - package-ecosystem: maven
+    directory: "/"
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    groups:
+      maven-minor:
+        patterns: ["*"]
+        update-types: ["minor", "patch"]
+    ignore:
+      # Paper API upgrades are a deliberate compatibility decision, not a routine bump.
+      - dependency-name: "io.papermc.paper:paper-api"
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule:
+      interval: monthly

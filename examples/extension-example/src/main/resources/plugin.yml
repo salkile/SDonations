@@ -1,0 +1,7 @@
+name: SDonationsExampleExtension
+version: 1.0.0
+main: com.example.extension.ExampleExtension
+api-version: '26.3'
+description: Example extension registering a custom store connector with SDonations.
+authors: [ tybakk ]
+depend: [ SDonations ]

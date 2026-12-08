@@ -1,0 +1,77 @@
+name: SDonations
+version: '${project.version}'
+main: com.salkile.sdonations.SDonationsPlugin
+api-version: '26.3'
+description: Extensible donations and purchases platform (CentralCart, Tebex, CraftingStore).
+authors: [ tybakk ]
+contributors: [ salkile ]
+website: https://github.com/salkile/SDonations
+load: POSTWORLD
+softdepend:
+  - floodgate
+
+commands:
+  sd:
+    description: SDonations administrative command.
+    usage: |
+      /sd help
+      /sd status
+      /sd providers
+      /sd queue
+      /sd history [page]
+      /sd transaction <id>
+      /sd retry <id>
+      /sd rewards
+      /sd simulate <provider> <player> <product_id> [amount] [currency]
+      /sd test <provider>
+      /sd debug
+      /sd reload
+      /sd version
+    aliases:
+      - sdonations
+    permission: sdonations.admin
+
+permissions:
+  sdonations.admin:
+    description: Full access to SDonations administrative commands.
+    default: op
+    children:
+      sdonations.reload: true
+      sdonations.debug: true
+      sdonations.test: true
+      sdonations.simulate: true
+      sdonations.history: true
+      sdonations.retry: true
+      sdonations.providers: true
+      sdonations.queue: true
+      sdonations.rewards: true
+  sdonations.reload:
+    description: Allows reloading the SDonations configuration.
+    default: op
+  sdonations.debug:
+    description: Allows toggling SDonations debug logging.
+    default: op
+  sdonations.test:
+    description: Allows sending test purchases to providers.
+    default: op
+  sdonations.simulate:
+    description: Allows simulating purchases.
+    default: op
+  sdonations.history:
+    description: Allows reading transaction history.
+    default: op
+  sdonations.retry:
+    description: Allows retrying failed reward deliveries.
+    default: op
+  sdonations.providers:
+    description: Allows inspecting provider status.
+    default: op
+  sdonations.queue:
+    description: Allows inspecting processing queues.
+    default: op
+  sdonations.rewards:
+    description: Allows listing configured reward rules.
+    default: op
+  sdonations.announce.hidden:
+    description: Players with this permission do not see purchase announcements.
+    default: false

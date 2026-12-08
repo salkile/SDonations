@@ -1,0 +1,30 @@
+* text=auto eol=lf
+
+*.java      text diff=java
+*.md        text diff=markdown
+*.yml       text
+*.yaml      text
+*.xml       text
+*.json      text
+*.svg       text
+*.sh        text eol=lf
+
+# Windows scripts, if ever added
+*.bat       text eol=crlf
+*.cmd       text eol=crlf
+
+# Binaries
+*.jar       binary
+*.png       binary
+*.jpg       binary
+*.jpeg      binary
+*.gif       binary
+*.db        binary
+
+# Keep release artefacts out of diffs and language statistics
+release/*.jar linguist-vendored
+*.jar linguist-vendored
+
+# Documentation is the project's face
+README.md   linguist-documentation=false
+wiki/*.md   linguist-documentation=false

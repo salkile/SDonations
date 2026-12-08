@@ -1,0 +1,16 @@
+# Example: all three providers enabled. Copy the parts you need into
+# plugins/SDonations/connectors.yml and replace the placeholders.
+providers:
+  centralcart:
+    enabled: true
+    secret: "REPLACE_WITH_CENTRALCART_WEBHOOK_SECRET"
+    # Optional custom path (must stay under your reverse proxy route):
+    # path: /sdonations/webhook/centralcart
+
+  tebex:
+    enabled: true
+    secret: "REPLACE_WITH_TEBEX_WEBHOOK_SECRET"
+
+  craftingstore:
+    enabled: true
+    secret: "REPLACE_WITH_CRAFTINGSTORE_WEBHOOK_SECRET"

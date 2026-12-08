@@ -1,0 +1,17 @@
+# ============================================================================
+#  SDonations — storage
+#
+#  SQLite is the only backend implemented in 1.0. The schema is migrated
+#  automatically (current version: 6) and existing databases are preserved.
+# ============================================================================
+
+type: sqlite
+
+sqlite:
+  file: sdonations.db
+  busy-timeout-ms: 5000
+
+history:
+  # 0 keeps history forever. Otherwise transactions older than this many days
+  # are purged (only finished ones: completed, refunded, cancelled, rejected).
+  retention-days: 0

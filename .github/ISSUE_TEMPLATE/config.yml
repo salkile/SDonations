@@ -1,0 +1,14 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security report
+    url: https://github.com/salkile/SDonations/security/advisories/new
+    about: Report a vulnerability privately — never in a public issue.
+  - name: Documentation
+    url: https://github.com/salkile/SDonations/tree/main/docs
+    about: Installation, connectors, rewards, announcements, Discord, API.
+  - name: Wiki
+    url: https://github.com/salkile/SDonations/wiki
+    about: Step-by-step guides, configuration reference and troubleshooting.
+  - name: Questions and setups
+    url: https://github.com/salkile/SDonations/discussions
+    about: Ask for help, share your configuration, suggest ideas.

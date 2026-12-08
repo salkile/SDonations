@@ -1,0 +1,43 @@
+# ============================================================================
+#  SDonations — store connectors
+#
+#  Endpoints (the path is configurable per provider):
+#    CentralCart    http://<your-ip>:8089/sdonations/webhook/centralcart
+#    Tebex          http://<your-ip>:8089/sdonations/webhook/tebex
+#    CraftingStore  http://<your-ip>:8089/sdonations/webhook/craftingstore
+#
+#  Never commit real secrets. Each provider has its own secret shown in its
+#  dashboard. A provider with an empty secret rejects every webhook.
+# ============================================================================
+
+providers:
+  centralcart:
+    enabled: false
+    # Settings > Webhooks > (your endpoint) > secret
+    secret: ""
+    # path: /sdonations/webhook/centralcart
+
+  tebex:
+    enabled: false
+    # Developers > Webhooks > Endpoints > "Webhook secret"
+    secret: ""
+    # path: /sdonations/webhook/tebex
+
+  craftingstore:
+    enabled: false
+    # Webhook "secret" field of your CraftingStore webhook (Gold plan).
+    secret: ""
+    # path: /sdonations/webhook/craftingstore
+    #
+    # CraftingStore sends the payload you define in the dashboard. Paste this
+    # minified JSON there (replace the secret above with the same value):
+    #
+    # {"transaction_id":"{transaction_id}","in_game_name":"{in_game_name}","uuid":"{uuid}","price":"{price}","payment_name":"{payment_name}","currency":"BRL","timestamp":"{timestamp}","gateway":"{gateway}"}
+    #
+    # Notes:
+    #  * {price} may be formatted ("R$ 10,00"). SDonations parses the numeric
+    #    part; for exact amounts emit a plain number in your own template.
+    #  * CraftingStore only fires webhooks for completed real payments. Use
+    #    /sd transaction and your store dashboard for refunds.
+    #  * CraftingStore's documented sender IPs are not published, which is why
+    #    the IP allow list is disabled by default in config.yml.

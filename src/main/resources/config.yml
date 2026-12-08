@@ -1,0 +1,103 @@
+# ============================================================================
+#  SDonations — main configuration
+#  https://github.com/salkile/SDonations
+#
+#  Every file is reloadable with /sd reload. Invalid values never stop the
+#  server: they are replaced by safe defaults and reported in the console.
+# ============================================================================
+
+# Documentation language. Only "en" ships with 1.0.
+language: en
+
+# Verbose logging of webhook handling, skin lookups and delivery decisions.
+# Secrets are never written to the log.
+debug: false
+
+# Used in announcements, Discord embeds and the {server} placeholder.
+server-name: "My Minecraft Server"
+
+processing:
+  # Maximum number of webhook events waiting for validation/persistence.
+  # A full queue rejects new events (HTTP 5xx, so the store retries) instead
+  # of growing without bound.
+  queue-capacity: 1000
+  workers: 2
+
+  # Reward operations (commands) waiting to be executed.
+  reward-queue-capacity: 2000
+  reward-workers: 1
+
+  # Retry policy for failed reward commands (exponential backoff, capped).
+  max-attempts: 5
+  base-retry-seconds: 30
+  max-retry-seconds: 1800
+
+  # How often deferred / retry-pending operations are re-examined.
+  recovery-interval-seconds: 300
+
+  # Re-queue everything that was pending when the server stopped.
+  process-pending-on-startup: true
+
+  # A reward command that does not return within this window is treated as
+  # failed (it is not executed twice automatically).
+  command-timeout-seconds: 30
+
+webhooks:
+  enabled: true
+  bind-address: "0.0.0.0"
+  port: 8089
+
+  # Hard limit on the request body; anything larger is rejected with HTTP 413.
+  max-body-bytes: 262144
+
+  # CentralCart signs "timestamp.body": requests outside this window are
+  # rejected as replays. 0 disables the check (not recommended).
+  signature-tolerance-seconds: 300
+
+  # Only these peers may supply X-Forwarded-For. Put your reverse proxy here
+  # (single IPs or CIDR ranges). Anything else is ignored, so a client cannot
+  # spoof the Tebex allow list.
+  trusted-proxies: []
+
+  # Tebex documents exactly these two sender addresses. Keep the check on unless
+  # a proxy terminates connections and you added it to trusted-proxies.
+  require-tebex-source-ip: true
+  tebex-sender-ips:
+    - "18.209.80.3"
+    - "54.87.231.232"
+
+  # CraftingStore does not document fixed sender IPs. Leave this off unless you
+  # have verified the addresses yourself.
+  require-craftingstore-source-ip: false
+  craftingstore-sender-ips: []
+
+skin:
+  enabled: true
+
+  # auto    — try the server profile first, then Mojang (recommended)
+  # mojang   — always resolve through Mojang's public APIs
+  # textures — same as auto; kept for compatibility with future providers
+  provider: auto
+
+  # Positive / negative (skin unavailable) cache lifetimes.
+  cache-minutes: 240
+  negative-cache-minutes: 10
+
+  timeout-ms: 5000
+  max-concurrent-lookups: 4
+
+  # Bedrock players (Geyser/Floodgate) use a different UUID namespace. The
+  # renderer falls back to this documented placeholder when no Java skin exists.
+  bedrock-lookup: true
+
+  # Shown when a face cannot be retrieved. MiniMessage, one line per row.
+  #
+  # Keep this SMALL. A full 8x8 grid of blocks reads as a rendering bug, so the default is a
+  # single dim row that clearly means "no face available"; the real face replaces it as soon as
+  # a lookup succeeds (a failed lookup is retried in the background).
+  #
+  # Use exactly 8 characters per row to keep the text column aligned. Only characters that exist in
+  # Minecraft's own font can be used, otherwise the client draws a missing-glyph square: stick to
+  # "█" (U+2588), "▀" (U+2580) and "▄" (U+2584).
+  fallback-rows:
+    - "<dark_gray>████████</dark_gray>"

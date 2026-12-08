@@ -1,0 +1,110 @@
+# ============================================================================
+#  SDonations — messages
+#
+#  MiniMessage: https://docs.advntr.dev/minimessage/format.html
+#  Placeholders are shown per key. {prefix} is expanded automatically.
+# ============================================================================
+
+prefix: "<dark_gray>[<green>SDonations</green>]</dark_gray> "
+
+command:
+  no-permission: "{prefix}<red>You need the permission <white>{permission}</white>.</red>"
+  unknown-subcommand: "{prefix}<red>Unknown subcommand <white>{input}</white>. Try <white>/sd help</white>.</red>"
+  invalid-argument: "{prefix}<red>Invalid argument: <white>{input}</white>.</red>"
+  players-only: "{prefix}<red>That subcommand is for players only.</red>"
+
+  help:
+    header: "<dark_gray>━━━━━━━━━━ <green>SDonations</green> <dark_gray>━━━━━━━━━━"
+    lines:
+      - "<gray>/sd status</gray> <dark_gray>— runtime overview"
+      - "<gray>/sd providers</gray> <dark_gray>— connector readiness"
+      - "<gray>/sd queue</gray> <dark_gray>— reward/delivery queues"
+      - "<gray>/sd history [page]</gray> <dark_gray>— recent transactions"
+      - "<gray>/sd transaction <id></gray> <dark_gray>— transaction details"
+      - "<gray>/sd retry <id></gray> <dark_gray>— retry failed rewards"
+      - "<gray>/sd rewards</gray> <dark_gray>— configured reward rules"
+      - "<gray>/sd simulate <provider> <player> <product> [amount] [currency]</gray>"
+      - "<gray>/sd test <provider|discord|skin> [player]</gray>"
+      - "<gray>/sd test simulate</gray> <dark_gray>— preview a purchase announcement (operator only)"
+      - "<gray>/sd debug</gray> <dark_gray>— toggle debug logging"
+      - "<gray>/sd reload</gray> <dark_gray>— reload every configuration file"
+      - "<gray>/sd version</gray> <dark_gray>— plugin and server version"
+    footer: "<dark_gray>━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
+
+  version: "{prefix}<gray>SDonations <green>{version}</green> <dark_gray>(api {api_version}) <gray>on <white>{server}</white>."
+
+  status:
+    header: "<dark_gray>━━━━━━━━━━ <green>Status</green> <dark_gray>━━━━━━━━━━"
+    line: "<dark_gray>│ <gray>{key}: <white>{value}</white>"
+    footer: "<dark_gray>━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
+
+  providers:
+    header: "<dark_gray>━━━━━━━━━━ <green>Providers</green> <dark_gray>━━━━━━━━━━"
+    line: "<dark_gray>│ <white>{provider}</white> <gray>({key}) — {state}"
+    hint: "<dark_gray>│ <gray>Listener base URL: <white>{base}</white>"
+
+  queue:
+    header: "<dark_gray>━━━━━━━━━━ <green>Queues</green> <dark_gray>━━━━━━━━━━"
+
+  history:
+    header: "<dark_gray>━━━━━━━━━━ <green>History</green> <gray>page {page} <dark_gray>━━━━━━━━━━"
+    line: "<dark_gray>│ <white>#{id}</white> <gray>{provider} <white>{player}</white> {products} <gold>{amount}</gold> {status}"
+    empty: "{prefix}<gray>No transactions stored yet."
+
+  transaction:
+    header: "<dark_gray>━━━━━━━━━━ <green>Transaction #{id}</green> <dark_gray>━━━━━━━━━━"
+    detail: "<dark_gray>│ <gray>{key}: <white>{value}</white>"
+    not-found: "{prefix}<red>No transaction matches <white>{input}</white>.</red>"
+
+  retry:
+    queued: "{prefix}<green>Re-queued <white>{count}</white> reward operation(s)."
+    nothing: "{prefix}<gray>Nothing to retry for that transaction."
+
+  rewards:
+    header: "<dark_gray>━━━━━━━━━━ <green>Reward rules</green> <gray>({count}) <dark_gray>━━━━━━━━━━"
+    line: "<dark_gray>│ <white>{id}</white> <gray>{state} {products}"
+    empty: "{prefix}<gray>No reward rules configured in rewards.yml."
+
+  simulate:
+    sent: "{prefix}<green>Simulated purchase stored as transaction <white>#{id}</white> for <white>{player}</white> (<white>{product}</white>)."
+    failed: "{prefix}<red>The simulated purchase was rejected (duplicate, disabled provider or full queue)."
+
+  test:
+    sent: "{prefix}<green>Test of <white>{provider}</white> started."
+    failed: "{prefix}<red>Test of <white>{provider}</white> failed: {reason}"
+
+  # /sd test simulate — visual preview of a purchase announcement.
+  # The simulation is presentation only: nothing is stored, granted or sent to Discord.
+  test-simulate:
+    no-permission: "{prefix}<red>You must be an operator to use this command.</red>"
+    players-only: "{prefix}<red>This command can only be used by a player.</red>"
+    started: "{prefix}<gray>Rendering a preview of a purchase announcement…</gray>"
+    completed: "{prefix}<green>Preview complete.</green> <gray>Nothing was stored and no reward was delivered.</gray>"
+    filtered: "{prefix}<red>The announcement filters in announcements.yml hide <white>{product}</white>, so players would not see this purchase in chat.</red> <gray>Check <white>filters</white>; the preview was not broadcast.</gray>"
+    disabled: "{prefix}<red>Announcements are disabled (<white>announcements.enabled: false</white>), so there is nothing to preview.</red>"
+    failed: "{prefix}<red>The simulation could not be rendered. Check the console for details.</red>"
+    invalid-amount: "{prefix}<red>Invalid amount: <white>{input}</white>. Use a number such as <white>49.90</white>.</red>"
+    raw-header: "<dark_gray>│ <gray>Rendered component (as players receive it):</gray>"
+
+  debug:
+    toggled: "{prefix}<gray>Debug logging <white>{state}</white>."
+
+  reload:
+    start: "{prefix}<gray>Reloading configuration…"
+    done: "{prefix}<green>Configuration reloaded."
+    failed: "{prefix}<red>Reload failed. Check the console; the previous configuration is still active."
+
+  provider-unknown: "{prefix}<red>Unknown provider <white>{provider}</white>."
+  provider-disabled: "{prefix}<red>Provider <white>{provider}</white> is not ready: {reason}"
+  player-unknown: "{prefix}<red>Unknown player <white>{player}</white>."
+
+admin:
+  reward-failed: "{prefix}<red>Reward operation <white>{operation}</white> failed: {reason}"
+  reward-revoked: "{prefix}<gray>Revoked <white>{operation}</white> for <white>{player}</white>."
+  webhook-rejected: "{prefix}<red>Rejected a {provider} webhook: {reason}"
+  ambiguous-operation: "{prefix}<yellow>Operation <white>{operation}</white> was interrupted; review it with <white>/sd transaction {id}</white>."
+
+player:
+  reward-queued: "<gray>Your purchase reward will be delivered when you are online.</gray>"
+  reward-revoked: "<red>Your purchase <white>{product}</white> was reversed by the store.</red>"
+  thanks: "<green>Thanks for supporting {server}!</green>"

@@ -1,0 +1,99 @@
+# ============================================================================
+#  SDonations — reward rules
+#
+#  A rule is selected by product id, product name, provider and minimum amount.
+#  Case-insensitive; * wildcards are supported. Empty filters mean "anything".
+#  Every matching rule contributes its commands, so a catch-all rule can run
+#  alongside a product-specific one.
+#
+#  Placeholders in commands and messages:
+#    {player} {uuid} {product} {product_id} {quantity} {amount} {currency}
+#    {provider} {provider_name} {transaction_id} {server} {date} {time}
+#
+#  Commands are NEVER taken from the webhook payload: only this file decides
+#  what runs. A leading "/" is optional.
+#
+#  Two authoring styles are supported:
+#
+#    commands:
+#      - "give {player} diamond 10"                              # console, immediate
+#      - type: MESSAGE                                          # mini message to the player
+#        payload: "<gold>Thanks for supporting the server!</gold>"
+#      - type: CONSOLE                                          # delayed console command
+#        payload: "kit vip {player}"
+#        delay-seconds: 300
+#        offline: QUEUE                                          # deliver when the player joins
+#
+#    commands:
+#      vip:      { command: "lp user {player} parent add vip", offline: QUEUE }
+#      thanks:   { type: MESSAGE, command: "<green>Thanks!</green>" }
+#
+#  offline:
+#    QUEUE  defer until the player is online (default, safest)
+#    RUN    run anyway (use for commands that accept offline players, such as
+#           a LuckPerms group assignment or a database-backed balance)
+# ============================================================================
+
+players:
+  # Deliver rewards for players who are offline when the purchase arrives.
+  allow-offline: true
+  # Reject purchases for names the server has never seen. Off by default so a
+  # first-time buyer is never rejected.
+  require-known-player: false
+
+# Optional: nicer product names for commands/embeds when the store only sends ids.
+product-aliases:
+  # vip_gold: "VIP Ouro"
+  # vip_diamond: "VIP Diamante"
+
+rules:
+  # Catch-all rule: runs for every purchase that reaches SDonations.
+  global:
+    enabled: true
+    # product-ids: []      # empty = every product
+    # product-names: []
+    # providers: []        # empty = every provider
+    min-amount: 0
+    commands:
+      thanks:
+        type: MESSAGE
+        command: "<green>Thanks for supporting {server}! Your <white>{product}</white> is on its way.</green>"
+      log:
+        type: CONSOLE
+        command: "broadcast &7[&aStore&7] &f{player} &7supported the server with &a{product}&7!"
+    revocation:
+      # A global purchase is normally not revoked automatically.
+      enabled: false
+
+  # Example product rule. Copy and adapt.
+  # vip_gold:
+  #   enabled: true
+  #   product-ids: ["vip_gold", "vip-ouro"]
+  #   # product-names: ["VIP Ouro"]
+  #   providers: ["centralcart", "tebex", "craftingstore"]
+  #   min-amount: 0
+  #   commands:
+  #     rank:
+  #       type: CONSOLE
+  #       command: "lp user {player} parent add vip_gold"
+  #       offline: RUN
+  #     money:
+  #       type: CONSOLE
+  #       command: "eco give {player} 100000"
+  #     thanks:
+  #       type: MESSAGE
+  #       command: "<gold>Your VIP Ouro is active. Enjoy!</gold>"
+  #   revocation:
+  #     enabled: true
+  #     on-refund: true
+  #     on-chargeback: true
+  #     on-subscription-end: true
+  #     # A cancellation request does NOT remove a paid period by default.
+  #     on-cancellation: false
+  #     notify-player: true
+  #     notify-admins: true
+  #     revoke:
+  #       rank:
+  #         type: CONSOLE
+  #         command: "lp user {player} parent remove vip_gold"
+  #         offline: RUN

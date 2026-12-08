@@ -1,0 +1,49 @@
+# Example reward rules: a VIP rank, a currency grant, a delayed kit and revocation.
+players:
+  allow-offline: true
+  require-known-player: false
+
+product-aliases:
+  vip_gold: "VIP Ouro"
+  vip_diamond: "VIP Diamante"
+
+rules:
+  global:
+    enabled: true
+    commands:
+      thanks:
+        type: MESSAGE
+        command: "<green>Thanks for supporting {server}!</green>"
+
+  vip_gold:
+    enabled: true
+    product-ids: ["vip_gold", "vip-ouro"]
+    providers: ["centralcart", "tebex", "craftingstore"]
+    commands:
+      rank:
+        type: CONSOLE
+        command: "lp user {player} parent add vip_gold"
+        offline: RUN
+      money:
+        type: CONSOLE
+        command: "eco give {player} 100000"
+      kit:
+        type: CONSOLE
+        command: "kit vip_gold {player}"
+        delay-seconds: 300
+      thanks:
+        type: MESSAGE
+        command: "<gold>Your {product} is active. Enjoy!</gold>"
+    revocation:
+      enabled: true
+      on-refund: true
+      on-chargeback: true
+      on-subscription-end: true
+      on-cancellation: false
+      notify-player: true
+      notify-admins: true
+      revoke:
+        rank:
+          type: CONSOLE
+          command: "lp user {player} parent remove vip_gold"
+          offline: RUN
