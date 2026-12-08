@@ -51,7 +51,7 @@
         <maven.compiler.release>25</maven.compiler.release>
         <!-- Paper 26.x API. Override with -Dpaper.version=26.2.build.134-stable to target an older drop. -->
         <paper.version>26.3.build.273-stable</paper.version>
-        <gson.version>2.14.0</gson.version>
+        <gson.version>2.15.0</gson.version>
         <sqlite.version>3.54.1.0</sqlite.version>
         <junit.version>5.14.5</junit.version>
     </properties>
@@ -115,7 +115,7 @@
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-compiler-plugin</artifactId>
-                <version>3.14.0</version>
+                <version>3.16.0</version>
                 <configuration>
                     <release>25</release>
                     <compilerArgs>
@@ -127,7 +127,7 @@
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-surefire-plugin</artifactId>
-                <version>3.5.4</version>
+                <version>3.6.1</version>
                 <configuration>
                     <useModulePath>false</useModulePath>
                 </configuration>
@@ -141,7 +141,7 @@
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-jar-plugin</artifactId>
-                <version>3.4.2</version>
+                <version>3.5.1</version>
                 <executions>
                     <execution>
                         <id>default-jar</id>
