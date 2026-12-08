@@ -6,10 +6,11 @@
 
 **Purchases, rewards and announcements for Minecraft Paper servers**
 
+[![build](https://github.com/salkile/SDonations/actions/workflows/build.yml/badge.svg)](https://github.com/salkile/SDonations/actions/workflows/build.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-22c55e?style=flat-square)](LICENSE)
 [![Paper 26.3](https://img.shields.io/badge/Paper-26.3-22c55e?style=flat-square)](https://papermc.io)
 [![Java 25](https://img.shields.io/badge/Java-25-f5a623?style=flat-square)](https://adoptium.net)
-![Status](https://img.shields.io/badge/status-1.0.1-3b82f6?style=flat-square)
+[![Release](https://img.shields.io/github/v/release/salkile/SDonations?style=flat-square&color=3b82f6)](https://github.com/salkile/SDonations/releases)
 
 [Wiki](https://github.com/salkile/SDonations/wiki) · [Installation](docs/installation.md) ·
 [Connectors](#supported-providers) · [API](docs/api.md) · [Changelog](CHANGELOG.md) ·
@@ -29,9 +30,9 @@ rendered in the message — then mirrors it to Discord.
 It is **not** a payment processor and does not replace your store. Payments happen at the store; SDonations
 handles everything that has to happen on your server afterwards, reliably and exactly once.
 
-> Badges above are literal: the license, the API version this build compiles against, the Java version it
-> requires, and the current release tag. There is no CI badge here because the workflows only run once the
-> repository is public.
+> Badges above are live: the build status is the real GitHub Actions run of `mvn clean verify`, the release
+> badge is the latest published tag, and Paper/Java state exactly what this build compiles against and
+> requires.
 
 ## What it does
 
